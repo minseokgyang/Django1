@@ -1,6 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.conf import settings
 from django.http import Http404
 from todo.models import Todo
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import login as django_login
 
 def todo_list(request):
     todo_list = Todo.objects.all().values_list('id', 'title')
@@ -21,3 +24,5 @@ def todo_info(request, todo_id):
         return render(request, 'todo_info.html', {'data': info})
     except Todo.DoesNotExist:
         raise Http404
+
+

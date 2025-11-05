@@ -1,10 +1,12 @@
 from gc import get_objects
 
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from bookmark.models import Bookmark
+from django.contrib.auth import login as django_login
 
 
 def bookmark_list(request):
@@ -22,3 +24,4 @@ def bookmark_detail(request ,pk):
 
     bookmark = Bookmark.objects.get(pk=pk)
     return render(request, 'bookmark_detail.html', {'bookmark':bookmark})
+

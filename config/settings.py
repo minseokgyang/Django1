@@ -42,6 +42,7 @@ DJANGO_APPS = [
 OWN_APPS = [
     'bookmark',
     'todo',
+    'accounts',
 ]
 
 THIRD_APPS = [
@@ -49,6 +50,9 @@ THIRD_APPS = [
 ]
 
 INSTALLED_APPS = DJANGO_APPS + OWN_APPS + THIRD_APPS
+
+LOGIN_REIRECT_URL = '/todo/'
+LOGOUT_REIRECT_URL = '/accounts/login/'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

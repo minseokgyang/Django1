@@ -21,7 +21,9 @@ from django.urls import path
 from django.http import HttpResponse,Http404
 from django.shortcuts import render
 from bookmark import views
+from django.urls import path, include
 from todo.views import todo_list, todo_info
+from accounts import views as user_views
 
 game_list = [
     {'title': '리그 오브 레전드', 'company':'라이엇 게임즈'},
@@ -93,4 +95,8 @@ urlpatterns = [
     path('bookmark/<int:pk>/', views.bookmark_detail),
     path('todo/', todo_list, name='todo_list'),
     path('todo/<int:todo_id>/', todo_info, name='todo_info'),
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/login/', user_views.login, name='login'),
+    path('accounts/signup/', user_views.sign_up, name='signup')
 ]
+
