@@ -24,6 +24,8 @@ from bookmark import views
 from django.urls import path, include
 from todo.views import todo_list, todo_info,todo_create,todo_delete,todo_update
 from accounts import views as user_views
+from todo.cb_views import TodoListView, TodoCreateView, TodoDetailView, TodoUpdateView, TodoDeleteView
+
 
 game_list = [
     {'title': '리그 오브 레전드', 'company':'라이엇 게임즈'},
@@ -93,13 +95,14 @@ urlpatterns = [
     # path('gugu/<int:num>', gugu),
     path('bookmark/', views.bookmark_list),
     path('bookmark/<int:pk>/', views.bookmark_detail),
-    path('todo/', todo_list, name='todo_list'),
-    path('todo/create/', todo_create, name='todo_create'),
-    path('todo/<int:todo_id>/', todo_info, name='todo_info'),
-    path('todo/<int:todo_id>/update/', todo_update, name='todo_update'),
-    path('todo/<int:todo_id>/delete/', todo_delete, name='todo_delete'),
+    path('todo/', TodoListView.as_view(), name='cbv_todo_list',),
+    path('todo/create/', TodoCreateView.as_view(), name='cbv_todo_create'),
+    path('todo/<int:pk>/', TodoDetailView.as_view(), name='cbv_todo_info'),
+    path('todo/<int:pk>/update/', TodoUpdateView.as_view(), name='cbv_todo_update'),
+    path('todo/<int:pk>/delete/', TodoDeleteView.as_view(), name='cbv_todo_delete'),
     path('accounts/', include('django.contrib.auth.urls')),
     path('accounts/login/', user_views.login, name='login'),
-    path('accounts/signup/', user_views.sign_up, name='signup')
+    path('accounts/signup/', user_views.sign_up, name='signup'),
+    path('cbv/', include('todo.urls')),
 ]
 
