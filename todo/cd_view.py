@@ -3,6 +3,10 @@ from django.http import HttpResponse, Http404, HttpResponseRedirect
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from django.db.models import Q
+from todo.models import Comment
+from django.core.paginator import Paginator
+
+from todo.forms import CommentForm
 from todo.models import Todo
 
 class TodoListView(LoginRequiredMixin,ListView):
@@ -33,7 +37,13 @@ class TodoDetailView(LoginRequiredMixin,DetailView):
         return obj
 
     def get_context_data(self, **kwargs):
-        context = {'todo': self.object.__dict__}
+        comments = self.object.comments.order_by('-created_at')
+        paginator = Paginator(comments, 5)
+        context = {
+            "todo": self.object.__dict__,
+            "comment_form": CommentForm(),
+            "page_obj": paginator.get_page(self.request.GET.get('page')),
+        }
         return context
 
 class TodoCreateView(LoginRequiredMixin,CreateView):
@@ -77,3 +87,46 @@ class TodoDeleteView(LoginRequiredMixin, DeleteView):
 
     def get_success_url(self):
         return reverse_lazy('cbv_todo_list')
+
+class CommentsCreateView(LoginRequiredMixin,CreateView):
+    model = Comment
+    fields = ['message']
+    pk_url_kwarg = 'pk'
+
+    def form_valid(self, form):
+        self.object = form.save(commit=False)
+        self.object.user = self.request.user
+        self.object.todo = Todo.objects.get(pk=self.kwargs['pk'])
+        self.object.save()
+        return HttpResponseRedirect(self.get_success_url())
+
+    def get_success_url(self):
+        return reverse_lazy('cbv_todo_info', kwargs={'pk': self.kwargs['pk']})
+
+class CommentsUpdateView(LoginRequiredMixin,UpdateView):
+    model = Comment
+    fields = ['message']
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+
+        if obj.user != self.request.user and not self.request.user.is_superuser:
+            raise Http404("해당 댓글을 수정할 수 없음.")
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('cbv_todo_info', kwargs={'pk': self.object.todo.id})
+
+
+class CommentsDeleteView(LoginRequiredMixin,DeleteView):
+    model = Comment
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+
+        if obj.user != self.request.user and not self.request.user.is_superuser:
+            raise Http404("해당 댓글을 삭제할 수 없음.")
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('cbv_todo_list',kwargs={'pk': self.object.todo.id})
