@@ -6,7 +6,7 @@ from django.db.models import Q
 from todo.models import Comment
 from django.core.paginator import Paginator
 
-from todo.forms import CommentForm
+from todo.forms import CommentForm, TodoForm, TodoUpdateForm
 from todo.models import Todo
 
 class TodoListView(LoginRequiredMixin,ListView):
@@ -50,6 +50,7 @@ class TodoCreateView(LoginRequiredMixin,CreateView):
     model = Todo
     fields = ['title', 'description', 'start_date', 'end_date']
     template_name = 'todo/todo_create.html'
+    form_class = TodoForm
 
     def form_valid(self, form):
         self.object = form.save(commit=False)
@@ -64,6 +65,7 @@ class TodoUpdateView(LoginRequiredMixin,UpdateView):
     model = Todo
     fields = ['title', 'description', 'start_date', 'end_date']
     template_name = 'todo/todo_update.html'
+    form_class = TodoUpdateForm
 
     def get_object(self, queryset=None):
         obj = super().get_object(queryset)

@@ -25,7 +25,7 @@ from django.urls import path, include
 from todo.views import todo_list, todo_info,todo_create,todo_delete,todo_update
 from accounts import views as user_views
 from todo.cb_views import TodoListView, TodoCreateView, TodoDetailView, TodoUpdateView, TodoDeleteView
-
+from users import views as user_views
 
 game_list = [
     {'title': '리그 오브 레전드', 'company':'라이엇 게임즈'},
@@ -104,5 +104,6 @@ urlpatterns = [
     path('accounts/login/', user_views.login, name='login'),
     path('accounts/signup/', user_views.sign_up, name='signup'),
     path('cbv/', include('todo.urls')),
+    path('summernote/',include('django_summernote.urls'))
 ]
 

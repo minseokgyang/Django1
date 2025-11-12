@@ -46,13 +46,17 @@ OWN_APPS = [
 ]
 
 THIRD_APPS = [
-    'django_extensions'
+    'django_extensions',
+    'django_summernote',
+    'django_cleanup',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + OWN_APPS + THIRD_APPS
 
 LOGIN_REIRECT_URL = '/cbv/todo/'
 LOGOUT_REIRECT_URL = '/accounts/login/'
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -113,6 +117,32 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+SUMMERNOTE_CONFIG = {
+    'iframe': True,
+    'summernote': {
+        'airMode': False,
+        'width': '100%',
+        'height': '400px',
+        'toolbar':[
+            ['style', ['style']],
+            ['font', ['bold', 'underline', 'clear']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture']],
+            ['view', ['fullscreen']],
+        ],
+        'lang': 'ko-KR',
+        'codemirror': {
+            'mode': 'htmlmixed',
+            'lineNumbers': 'true',
+            'theme': 'monokai',
+        },
+    },
+    'attachment_require_authentication': True,
+    'disable_attachment': False,
+    'attachment_absolute_uri': True,
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
