@@ -1,0 +1,44 @@
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+
+from django import forms
+
+User = get_user_model()
+
+class SignupForm(UserCreationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        class_update_fields = ("password1", "password2")
+        for field in class_update_fields:
+            if field == 'password1':
+                self.fields[field].label = '비밀번호'
+                self.fields[field].widget.attrs['class'] = 'form-control'
+                self.fields[field].widget.attrs['placeholder'] = '비밀번호를 입력하시오.'
+
+            if field == 'password2':
+                self.fields[field].label = '비밀번호 확인'
+                self.fields[field].widget.attrs['class'] = 'form-control'
+                self.fields[field].widget.attrs['placeholder'] = '비밀번호를 다시 입력하셈.'
+
+class Meta(UserCreationForm.Meta):
+    model = User
+    fields = ('username', 'email', 'password1', 'password2')
+    lables = {
+        'name':'이름',
+        'email':'이메일',
+    }
+    widgets = {
+        'name': forms.TextInput(attrs={'placeholder':'이름 입력'}),
+        'email' : forms.EmailInput(attrs={'placeholder':'example@example.com'})
+
+    }
+
+class LoginForm(AuthenticationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'].label = '이메일'
+        self.fields['password'].label = '비밀번호'
+        self.fields['username'].widget.attrs['class'] = 'form-control'
+        self.fields['password'].widget.attrs['class'] = 'form-control'
+        self.fields['username'].widget.attrs['placeholder'] = '이메일을 입력'
+        self.fields['password'].widget.attrs['placeholder'] = '비밀번호를 입력'
